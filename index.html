@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte Touristique du Benin</title>
+
+    <!-- Leaflet CSS (carte) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Votre CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1 id="main-title">🌍 Carte Touristique du Benin</h1>
+
+        <!-- Sélecteur de langue -->
+        <div class="language-selector">
+            <button class="lang-btn active" data-lang="fr">🇫🇷 FR</button>
+            <button class="lang-btn" data-lang="en">🇬🇧 EN</button>
+            <button class="lang-btn" data-lang="ru">🇷🇺 RU</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section de recherche et filtres -->
+        <section class="controls">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Rechercher un lieu...">
+                <button id="current-location">📍 Ma position</button>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="culture">Culture</button>
+                <button class="filter-btn" data-filter="nature">Nature</button>
+            </div>
+        </section>
+
+        <!-- Carte -->
+        <section class="map-section">
+            <div id="map"></div>
+        </section>
+
+        <!-- Section des sites -->
+        <section class="sites-section">
+            <h2 id="sites-title">📍 Sites Touristiques</h2>
+            <div id="sites-container" class="cards-container"></div>
+        </section>
+
+        <!-- Section des événements -->
+        <section class="events-section">
+            <h2 id="events-title">🎭 Événements Culturels</h2>
+            <div id="events-container" class="cards-container"></div>
+        </section>
+    </main>
+
+    <!-- Leaflet JS (carte) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- VOS FICHIERS JS - IMPORTANT: L'ORDRE EST CRUCIAL -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
